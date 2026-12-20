@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 网格顶点与索引缓冲校验器，验证顶点步长、索引三角形倍数(3 的倍数)及最大索引不越界顶点数，计算总显存占用。",
+  "domain": "顶点数、索引数(3 的倍数/非倍数)、最大索引边界与索引位宽共 24 组网格验证。",
+  "mutant": [
+    "    if req.max_index < 0 || req.max_index >= req.vertex_count {",
+    "    if req.max_index < 0 || req.max_index > req.vertex_count {"
+  ]
+}
