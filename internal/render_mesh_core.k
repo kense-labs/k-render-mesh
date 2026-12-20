@@ -1,4 +1,4 @@
-namespace core;
+namespace render_mesh_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace render_mesh;
 
 import std;
-import .internal.core;
+import .internal.render_mesh_core;
 
 struct MeshSpec {
     vertex_count:  i64 = 4,
@@ -40,6 +40,6 @@ fn upload_mesh(req: MeshSpec&) -> MeshBuffer {
         ok:             true,
         rc:             0,
         triangle_count: req.index_count / 3,
-        total_bytes:    core::mesh_bytes(req.vertex_count, req.vertex_stride, req.index_count, req.index_bytes),
+        total_bytes:    render_mesh_core::mesh_bytes(req.vertex_count, req.vertex_stride, req.index_count, req.index_bytes),
     };
 }
