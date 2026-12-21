@@ -18,7 +18,7 @@ struct MeshBuffer {
     total_bytes:    i64  = 0,
 }
 
-fn mesh_diagnostic(rc: i64) -> const u8[:] {
+inline fn mesh_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_vertex_layout"; }
     if rc == 2 { return "invalid_triangle_index_count"; }
@@ -26,7 +26,7 @@ fn mesh_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn upload_mesh(req: MeshSpec&) -> MeshBuffer {
+inline fn upload_mesh(req: MeshSpec&) -> MeshBuffer {
     if req.vertex_count <= 0 || req.vertex_stride <= 0 || (req.index_bytes != 2 && req.index_bytes != 4) {
         return MeshBuffer { ok: false, rc: 1, .. };
     }

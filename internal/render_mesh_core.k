@@ -2,6 +2,6 @@ namespace render_mesh_core;
 
 import std;
 
-fn mesh_bytes(vcount: i64, vstride: i64, icount: i64, idx_bytes: i64) -> i64 {
+inline fn mesh_bytes(vcount: i64, vstride: i64, icount: i64, idx_bytes: i64) -> i64 {
     return vcount * vstride + icount * idx_bytes;
 }
